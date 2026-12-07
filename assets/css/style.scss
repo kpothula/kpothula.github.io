@@ -37,7 +37,8 @@ $wide-width: 64rem;
   --shadow-hard: 6px 6px 0 #1C1A22;
   --shadow-chip: 5px 5px 0 #1C1A22;
   --shadow-sticker: 4px 4px 0 #1C1A22;
-  color-scheme: light;
+  /* Light only: "only" stops browsers from forcing a dark version of the page */
+  color-scheme: only light;
 }
 
 *, *::before, *::after {
