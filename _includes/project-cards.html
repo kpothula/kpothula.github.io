@@ -1,0 +1,22 @@
+{%- comment -%} Lex Memphis CardRow: accents cycle coral, teal, sun, lilac, sky, lime; tilts alternate. {%- endcomment -%}
+{%- assign accents = "coral,teal,sun,lilac,sky,lime" | split: "," -%}
+<div class="lm-row lm-cols-2 card-row">
+{%- for project in site.data.projects -%}
+  {%- assign i = forloop.index0 | modulo: 6 -%}
+  {%- assign tilt = forloop.index0 | modulo: 2 -%}
+  <section class="lm-card lm-t-{{ accents[i] }} {% if tilt == 0 %}lm-tl{% else %}lm-tr{% endif %}" id="{{ project.id }}" aria-labelledby="{{ project.id }}-h">
+    <h2 class="lm-card-title" id="{{ project.id }}-h">{{ project.name }}</h2>
+    {{ project.description | markdownify }}
+    {%- if project.facts -%}
+    <ul>
+      {%- for fact in project.facts -%}
+      <li><strong>{{ fact.label }}:</strong> {{ fact.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+      {%- endfor -%}
+    </ul>
+    {%- endif -%}
+    {%- if project.links -%}
+    <p class="card-links">{% for link in project.links %}<a href="{{ link.url }}">{{ link.label }} →</a>{% endfor %}</p>
+    {%- endif -%}
+  </section>
+{%- endfor -%}
+</div>

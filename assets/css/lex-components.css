@@ -1,0 +1,254 @@
+/* Lex Memphis components, copied from the Lex Memphis design system (components/bundle.css).
+   Fonts are loaded in _includes/head-custom.html; tokens are defined in style.scss. */
+
+/* Lex Memphis components. Values come from tokens.css; the fallbacks only matter when it is not loaded.
+   Sizes are in em: set font-size on the surrounding element (about 19px on a page, 32px on a 1920 x 1080 slide).
+   Borders and hard shadows stay at their token sizes. Every rule is prefixed lm- to stay clear of the generated type classes. */
+
+.lm {
+  --lm-cream: var(--cream, #FFF4E6);
+  --lm-mint: var(--mint, #E3F6F1);
+  --lm-paper: var(--paper, #FFFDF8);
+  --lm-ink: var(--ink, #1C1A22);
+  --lm-body: var(--body, #4A4440);
+  --lm-muted: var(--muted, #74695F);
+  --lm-coral: var(--coral, #FF6F87);
+  --lm-teal: var(--teal, #2EC4B6);
+  --lm-sun: var(--sun, #FFC233);
+  --lm-lilac: var(--lilac, #B9A7FF);
+  --lm-sky: var(--sky, #6FB7FF);
+  --lm-lime: var(--lime, #B5DE55);
+  --lm-ondark: var(--on-dark, #E9E1D3);
+  --lm-display: var(--font-display, "Baloo 2", "Trebuchet MS", sans-serif);
+  --lm-text: var(--font-text, "Nunito", Verdana, sans-serif);
+  --lm-bw: var(--border-chunky, 3px);
+  --lm-r-s: var(--radius-s, 8px);
+  --lm-r-m: var(--radius-m, 10px);
+  --lm-r-l: var(--radius-l, 12px);
+  --lm-r-xl: var(--radius-xl, 14px);
+  --lm-sh: var(--shadow-hard, 6px 6px 0 #1C1A22);
+  --lm-sh-chip: var(--shadow-chip, 5px 5px 0 #1C1A22);
+  --lm-sh-st: var(--shadow-sticker, 4px 4px 0 #1C1A22);
+  box-sizing: border-box;
+  font-family: var(--lm-text);
+}
+.lm *, .lm *::before, .lm *::after { box-sizing: border-box; }
+
+.lm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Sticker ---------- */
+.lm-sticker {
+  display: inline-block;
+  font-family: var(--lm-display); font-weight: 700; font-size: .8em; line-height: 1.35;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--lm-ink);
+  border: var(--lm-bw) solid var(--lm-ink); border-radius: var(--lm-r-m); box-shadow: var(--lm-sh-st);
+  padding: .25em .9em .1em; transform: rotate(-2deg);
+}
+.lm-sticker.lm-flat { transform: none; }
+
+/* ---------- Marker ---------- */
+.lm-marker {
+  display: inline-block; color: var(--lm-ink);
+  border: var(--lm-bw) solid var(--lm-ink); border-radius: var(--lm-r-l); box-shadow: var(--lm-sh);
+  padding: 0 .18em; transform: rotate(-2deg);
+}
+
+/* ---------- Chip ---------- */
+.lm-chip {
+  display: inline-block; font-family: var(--lm-display); font-weight: 700; font-size: .75em; line-height: 1.5;
+  color: var(--lm-ink); border: var(--lm-bw) solid var(--lm-ink); border-radius: 999px;
+  padding: .05em .8em 0; white-space: nowrap;
+}
+
+/* ---------- Badge ---------- */
+.lm-badge-id {
+  display: inline-block; font-family: var(--lm-display); font-weight: 800; font-size: .74em; line-height: 1.5;
+  color: var(--lm-ink); background: var(--lm-paper);
+  border: var(--lm-bw) solid var(--lm-ink); border-radius: var(--lm-r-s); padding: 0 .55em;
+}
+.lm-badge-source {
+  display: inline-block; font-family: var(--lm-display); font-weight: 600; font-size: .66em; line-height: 1.5;
+  color: var(--lm-muted); border: 2px solid var(--lm-muted); border-radius: 6px;
+  padding: 0 .5em; white-space: nowrap; vertical-align: .1em;
+}
+
+/* ---------- Card ---------- */
+.lm-card {
+  background: var(--lm-paper); color: var(--lm-body);
+  border: var(--lm-bw) solid var(--lm-ink); border-radius: var(--lm-r-l); box-shadow: var(--lm-sh);
+  padding: 1.05em 1.15em; min-width: 0;
+}
+.lm-card-title { font-family: var(--lm-display); font-weight: 700; font-size: 1.15em; line-height: 1.1; color: var(--lm-ink); margin: 0 0 .3em; }
+.lm-card > :last-child { margin-bottom: 0; }
+.lm-tl { transform: rotate(-1deg); }
+.lm-tr { transform: rotate(1deg); }
+
+/* ---------- CardRow ---------- */
+.lm-row { display: grid; gap: 1.5em; grid-template-columns: repeat(var(--lm-cols, 3), minmax(0, 1fr)); }
+.lm-row.lm-cols-2 { --lm-cols: 2; }
+.lm-row.lm-cols-3 { --lm-cols: 3; }
+.lm-row.lm-cols-4 { --lm-cols: 4; }
+@media (max-width: 900px) { .lm-row.lm-cols-3, .lm-row.lm-cols-4 { --lm-cols: 2; } }
+@media (max-width: 620px) {
+  .lm-row.lm-cols-2, .lm-row.lm-cols-3, .lm-row.lm-cols-4 { --lm-cols: 1; }
+  .lm-row > * { transform: none !important; }
+}
+
+/* ---------- ItemCard ---------- */
+.lm-item {
+  background: var(--lm-paper); color: var(--lm-body); font-size: .85em; line-height: 1.5;
+  border: var(--lm-bw) solid var(--lm-ink); border-radius: var(--lm-r-l); box-shadow: var(--lm-sh-chip);
+  padding: .85em 1em; min-width: 0; transition: opacity .15s;
+}
+.lm-item-head { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; margin-bottom: .5em; }
+.lm-item-title { font-family: var(--lm-display); font-weight: 700; font-size: 1.2em; line-height: 1.1; color: var(--lm-ink); margin: 0 0 .25em; }
+.lm-item-body > :first-child { margin-top: 0; }
+.lm-item-body > :last-child { margin-bottom: 0; }
+.lm-item-meta { font-size: .9em; color: var(--lm-muted); margin: .55em 0 0; }
+.lm-dim { opacity: .3; }
+
+/* ---------- Callout ---------- */
+.lm-callout {
+  position: relative; max-width: 46em; background: var(--lm-paper); color: var(--lm-body);
+  border: var(--lm-bw) solid var(--lm-ink); border-radius: var(--lm-r-xl); box-shadow: var(--lm-sh);
+  padding: 1.3em 1.5em 1.4em;
+}
+.lm-callout > .lm-sticker { position: absolute; top: -.9em; left: 1.2em; }
+.lm-callout-lead { font-family: var(--lm-display); font-weight: 700; font-size: 1.15em; line-height: 1.35; color: var(--lm-ink); margin: .45em 0 0; }
+.lm-callout-body > * { margin: .65em 0 0; }
+
+/* ---------- Quote ---------- */
+.lm-quote {
+  margin: 0; max-width: 44em; background: var(--lm-paper);
+  border: var(--lm-bw) solid var(--lm-ink); border-radius: var(--lm-r-l); box-shadow: var(--lm-sh);
+  padding: 1em 1.2em; transform: rotate(-.6deg);
+}
+.lm-quote blockquote { margin: 0; }
+.lm-quote p { font-family: var(--lm-display); font-weight: 700; font-size: 1.5em; line-height: 1.25; color: var(--lm-ink); margin: 0; }
+.lm-quote figcaption { font-size: .8em; color: var(--lm-muted); margin-top: .5em; }
+
+/* ---------- StatTile ---------- */
+.lm-stat {
+  color: var(--lm-ink); border: var(--lm-bw) solid var(--lm-ink); border-radius: var(--lm-r-l);
+  box-shadow: var(--lm-sh-st); padding: .65em .8em; min-width: 0;
+}
+.lm-stat b { display: block; font-family: var(--lm-display); font-weight: 800; font-size: 2.1em; line-height: 1; }
+.lm-stat span { display: block; font-size: .8em; margin-top: .2em; }
+
+/* ---------- NestedRings ---------- */
+.lm-ring {
+  color: var(--lm-ink); border: var(--lm-bw) solid var(--lm-ink); border-radius: var(--lm-r-xl);
+  box-shadow: var(--lm-sh-chip); padding: 1em 1.1em 1.1em;
+}
+.lm-ring .lm-ring { margin-top: .8em; }
+.lm-ring-title { font-family: var(--lm-display); font-weight: 700; font-size: 1.1em; line-height: 1.15; color: var(--lm-ink); margin: 0; }
+.lm-ring p { font-size: .88em; margin: .25em 0 0; }
+
+/* ---------- Staircase ---------- */
+.lm-stairs { display: flex; align-items: flex-end; gap: .6em; padding: .25em .5em .75em 0; overflow-x: auto; }
+.lm-step {
+  display: block; flex: 1 1 0; min-width: 7.5em; min-height: calc(8em + var(--i, 0) * 2em);
+  color: var(--lm-ink); text-decoration: none; font-size: .82em; line-height: 1.4;
+  border: var(--lm-bw) solid var(--lm-ink); border-radius: var(--lm-r-m); box-shadow: var(--lm-sh-st);
+  padding: .7em .85em; transition: transform .15s;
+}
+.lm-step-n { display: block; font-family: var(--lm-display); font-weight: 800; font-size: .85em; letter-spacing: 1px; }
+.lm-step-title { display: block; font-family: var(--lm-display); font-weight: 700; font-size: 1.1em; line-height: 1.15; margin: .1em 0 .25em; overflow-wrap: break-word; hyphens: auto; }
+a.lm-step:hover { transform: translateY(-3px); }
+@media (max-width: 760px) {
+  .lm-stairs { flex-direction: column; align-items: stretch; overflow: visible; }
+  .lm-step { min-height: 0; margin-left: calc(var(--i, 0) * 10px); }
+}
+
+/* ---------- Band ---------- */
+.lm-band { padding: 3.5em 1em; }
+.lm-band-inner { max-width: 1120px; margin: 0 auto; }
+.lm-band-mint { background: var(--lm-mint); border-block: var(--lm-bw) solid var(--lm-ink); }
+.lm-band-ink { background: var(--lm-ink); color: var(--lm-ondark); }
+.lm-band-ink h1, .lm-band-ink h2, .lm-band-ink h3, .lm-band-ink h4 { color: var(--lm-cream); }
+.lm-band-ink .lm-card-title, .lm-band-ink .lm-item-title, .lm-band-ink .lm-cap-title, .lm-band-ink .lm-ring-title { color: var(--lm-ink); }
+.lm-band-ink .lm-card.lm-t-ink .lm-card-title { color: var(--lm-cream); }
+.lm-band-ink .lm {
+  --lm-sh: 6px 6px 0 var(--lm-cream);
+  --lm-sh-chip: 5px 5px 0 var(--lm-cream);
+  --lm-sh-st: 4px 4px 0 var(--lm-cream);
+}
+
+/* ---------- FilterGroup ---------- */
+.lm-filters { display: flex; flex-wrap: wrap; gap: .6em; align-items: center; font-family: var(--lm-display); font-weight: 700; color: var(--lm-ink); }
+.lm-filter-label { margin-right: .25em; }
+.lm-filter {
+  font: inherit; font-size: .8em; color: var(--lm-ink); background: var(--lm-paper); cursor: pointer;
+  border: var(--lm-bw) solid var(--lm-ink); border-radius: 999px; box-shadow: var(--lm-sh-st); padding: .2em .9em 0;
+}
+.lm-filter[aria-pressed="true"] { background: var(--lm-ink); color: var(--lm-cream); }
+
+/* ---------- DataTable ---------- */
+.lm-table-wrap {
+  position: relative; overflow-x: auto; background: var(--lm-paper);
+  border: var(--lm-bw) solid var(--lm-ink); border-radius: var(--lm-r-l); box-shadow: var(--lm-sh);
+}
+.lm-table { border-collapse: collapse; width: 100%; font-size: .85em; line-height: 1.45; color: var(--lm-body); }
+.lm-table th, .lm-table td { text-align: left; vertical-align: top; padding: .7em .9em; border-bottom: 2px solid var(--lm-ink); }
+.lm-table th { font-family: var(--lm-display); font-weight: 700; font-size: .95em; letter-spacing: 1px; text-transform: uppercase; color: var(--lm-ink); background: var(--lm-sun); }
+.lm-table tr:last-child td { border-bottom: 0; }
+.lm-table td:first-child { font-family: var(--lm-display); font-weight: 700; color: var(--lm-ink); }
+
+/* ---------- CapabilityCard and StatusMark ---------- */
+.lm-cap {
+  display: flex; flex-direction: column; min-width: 0; font-size: .82em;
+  background: var(--lm-paper); color: var(--lm-body);
+  border: var(--lm-bw) solid var(--lm-ink); border-radius: var(--lm-r-l); box-shadow: var(--lm-sh-chip);
+  padding: 1.1em 1.3em 1em;
+}
+.lm-cap-top { display: flex; gap: .6em; align-items: center; }
+.lm-cap-title { font-family: var(--lm-display); font-weight: 700; font-size: 1.35em; line-height: 1.1; color: var(--lm-ink); margin: 0; }
+.lm-cap-role { font-family: var(--lm-display); font-weight: 700; font-size: .85em; letter-spacing: 1px; text-transform: uppercase; color: var(--lm-muted); margin-top: .5em; }
+.lm-cap-purpose { margin: .5em 0 .25em; }
+.lm-cap-list { list-style: none; margin: .5em 0 0; padding: 0; flex: 1; }
+.lm-cap-item { display: grid; grid-template-columns: 2.6em minmax(0, 1fr) auto; gap: .5em; align-items: center; padding: .5em 0; border-top: 2px solid var(--lm-ink); line-height: 1.3; }
+.lm-cap-n { font-family: var(--lm-display); font-weight: 800; font-size: .9em; color: var(--lm-ink); }
+.lm-cap-ref { display: block; font-size: .8em; font-weight: 700; color: var(--lm-muted); margin-top: .1em; }
+.lm-cap-r { display: flex; gap: .45em; align-items: center; }
+.lm-mc {
+  font-family: var(--lm-display); font-weight: 700; font-size: .78em; color: var(--lm-ink);
+  border: 2px solid var(--lm-ink); border-radius: 999px; padding: 0 .55em; white-space: nowrap;
+}
+.lm-cap-foot { display: flex; flex-wrap: wrap; gap: .4em .6em; align-items: center; margin-top: .8em; padding-top: .7em; border-top: var(--lm-bw) solid var(--lm-ink); }
+.lm-cap-foot-label { font-family: var(--lm-display); font-weight: 800; font-size: .85em; letter-spacing: 1px; text-transform: uppercase; color: var(--lm-ink); }
+.lm-status { display: block; flex: none; width: 1em; height: 1em; }
+.lm-status rect { fill: var(--lm-paper); stroke: var(--lm-ink); stroke-width: 2; }
+.lm-status polygon { fill: var(--lm-ink); }
+.lm-s-exists rect { fill: var(--lm-ink); }
+.lm-s-missing rect { stroke-dasharray: 3 2; }
+
+/* ---------- Confetti ---------- */
+.lm-confetti { display: block; pointer-events: none; }
+.lm-confetti-corner { position: absolute; top: 0; right: 0; }
+.lm-cf-ring { fill: none; stroke: var(--lm-ink); stroke-width: 3; }
+.lm-cf-tri { fill: var(--lm-teal); stroke: var(--lm-ink); stroke-width: 3; stroke-linejoin: round; }
+.lm-cf-zig { fill: none; stroke: var(--lm-ink); stroke-width: 3; stroke-linejoin: round; }
+
+/* ---------- tones: last, so they win over each component's default fill ---------- */
+.lm-t-paper { background: var(--lm-paper); }
+.lm-t-mint { background: var(--lm-mint); }
+.lm-t-coral { background: var(--lm-coral); color: var(--lm-ink); }
+.lm-t-teal { background: var(--lm-teal); color: var(--lm-ink); }
+.lm-t-sun { background: var(--lm-sun); color: var(--lm-ink); }
+.lm-t-lilac { background: var(--lm-lilac); color: var(--lm-ink); }
+.lm-t-sky { background: var(--lm-sky); color: var(--lm-ink); }
+.lm-t-lime { background: var(--lm-lime); color: var(--lm-ink); }
+.lm-t-ink { background: var(--lm-ink); color: var(--lm-ondark); }
+.lm-card.lm-t-ink .lm-card-title { color: var(--lm-cream); }
+.lm-card.lm-t-ink { box-shadow: var(--lm-sh); }
+
+/* ---------- focus ---------- */
+.lm a:focus-visible, .lm button:focus-visible, a.lm-step:focus-visible { outline: 3px solid var(--lm-ink); outline-offset: 3px; }
+.lm-band-ink a:focus-visible, .lm-band-ink button:focus-visible { outline-color: var(--lm-cream); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-item, .lm-step { transition: none; }
+  a.lm-step:hover { transform: none; }
+}
+
+@media (max-width: 700px) { .lm-confetti-corner { display: none; } }
