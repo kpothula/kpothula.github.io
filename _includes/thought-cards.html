@@ -1,0 +1,15 @@
+{%- comment -%} Thought posts as a Lex Memphis CardRow. Optional: include.limit {%- endcomment -%}
+{%- assign accents = "coral,teal,sun,lilac,sky,lime" | split: "," -%}
+{%- assign limit = include.limit | default: site.posts.size -%}
+<div class="lm-row lm-cols-3 card-row">
+{%- for post in site.posts limit: limit -%}
+  {%- assign i = forloop.index0 | modulo: 6 -%}
+  {%- assign tilt = forloop.index0 | modulo: 2 -%}
+  {%- assign summary = post.summary | default: post.description -%}
+  <article class="lm-card lm-t-{{ accents[i] }} {% if tilt == 0 %}lm-tl{% else %}lm-tr{% endif %}">
+    <div class="card-meta"><span class="lm-chip"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time></span></div>
+    <h3 class="lm-card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+    {%- if summary %}<p>{{ summary }}</p>{% endif -%}
+  </article>
+{%- endfor -%}
+</div>

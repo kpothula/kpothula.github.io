@@ -3,11 +3,11 @@ layout: default
 ---
 
 <header class="post-header">
+  <span class="lm-sticker page-sticker"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></span>
   <h1>{{ page.title }}</h1>
-  <p class="post-meta">
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
-    {% if page.tags.size > 0 %} · {{ page.tags | join: ", " }}{% endif %}
-  </p>
+  {% if page.tags.size > 0 %}
+  <div class="post-tags">{% for tag in page.tags %}<span class="lm-chip">{{ tag }}</span>{% endfor %}</div>
+  {% endif %}
 </header>
 
 {% if page.image %}
@@ -16,4 +16,4 @@ layout: default
 
 {{ content }}
 
-<p class="post-back"><a href="{{ '/thoughts/' | relative_url }}">← All thoughts</a></p>
+<p class="post-back"><a class="chip-link" href="{{ '/thoughts/' | relative_url }}">← All thoughts</a></p>

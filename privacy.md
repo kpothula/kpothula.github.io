@@ -3,25 +3,30 @@ layout: default
 title: Privacy Policy
 permalink: /privacy/
 redirect_from: /privacy.html
+eyebrow: Privacy
 ---
 
 # Privacy Policy
 
-_Last updated: 30 October 2026_
+_Last updated: 27 November 2026_
 
-This website does not collect, store, or process any personal information from its visitors.
+This website does not collect or store any personal information about its visitors.
 
 ## Analytics and Cookies
 
-This site does not use analytics, tracking scripts, or cookies.
+This site does not use analytics, tracking scripts or cookies.
 
 ## Hosting
 
 The site is hosted on [GitHub Pages](https://pages.github.com/). GitHub may log visitor IP addresses for security and operational purposes, as described in the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
+## Fonts
+
+The site loads its fonts (Baloo 2 and Nunito) from [Google Fonts](https://fonts.google.com/). When you open a page, your browser requests the font files from Google's servers, which receive your IP address and browser details. Google Fonts does not set cookies. See the [Google Fonts privacy FAQ](https://developers.google.com/fonts/faq/privacy) and [Google's Privacy Policy](https://policies.google.com/privacy).
+
 ## Third-Party Services
 
-The site does not integrate or share data with any other third-party services.
+Apart from GitHub Pages and Google Fonts, described above, the site does not integrate or share data with any third-party services.
 
 ## Updates to This Policy
 

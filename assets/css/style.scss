@@ -1,48 +1,44 @@
 ---
 ---
 
-/* Site theme, based on the Technology Radar review page.
-   Colour tokens live on :root so self-styled report pages can share them. */
+/* Site theme: Lex Memphis ("Serious ideas, playful blocks").
+   Tokens follow the Lex Memphis design system's tokens.json. Components (lm-*) live in
+   lex-components.css; this file styles the site chrome and plain Markdown content. */
 
-$font-sans: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-$font-serif: Literata, Georgia, "Times New Roman", serif;
+$display: "Baloo 2", "Trebuchet MS", sans-serif;
+$text: "Nunito", Verdana, sans-serif;
 $content-width: 46rem;
-$wide-width: 60rem;
+$wide-width: 64rem;
 
 :root {
-  --bg: #F4F5F8;
-  --ink: #1A1F36;
-  --muted: #555B72;
-  --rule: #D5D9E6;
-  --flow: #2B3FD6;
-  --on-flow: #FFFFFF;
-  --flow-tint: #E4E8FC;
-  --pipe: #C9D1FA;
-  --warn: #8A5700;
-  --warn-dot: #E09A00;
-  --warn-tint: #FBEFD2;
+  /* Colour */
+  --cream: #FFF4E6;
+  --mint: #E3F6F1;
+  --paper: #FFFDF8;
+  --ink: #1C1A22;
+  --body: #4A4440;
+  --muted: #74695F;
+  --coral: #FF6F87;
+  --teal: #2EC4B6;
+  --sun: #FFC233;
+  --lilac: #B9A7FF;
+  --sky: #6FB7FF;
+  --lime: #B5DE55;
+  --on-dark: #E9E1D3;
+  /* Type */
+  --font-display: #{$display};
+  --font-text: #{$text};
+  /* Shape */
+  --border-chunky: 3px;
+  --radius-s: 8px;
+  --radius-m: 10px;
+  --radius-l: 12px;
+  --radius-xl: 14px;
+  --shadow-hard: 6px 6px 0 #1C1A22;
+  --shadow-chip: 5px 5px 0 #1C1A22;
+  --shadow-sticker: 4px 4px 0 #1C1A22;
   color-scheme: light;
 }
-
-@mixin dark-tokens {
-  --bg: #101426;
-  --ink: #E8EAF4;
-  --muted: #A3A9C2;
-  --rule: #2A3050;
-  --flow: #8C9BFF;
-  --on-flow: #101426;
-  --flow-tint: #1C2450;
-  --pipe: #26307A;
-  --warn: #F2B84B;
-  --warn-dot: #F2B84B;
-  --warn-tint: #33280F;
-  color-scheme: dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { @include dark-tokens; }
-}
-:root[data-theme="dark"] { @include dark-tokens; }
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -54,22 +50,31 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: $font-serif;
-  font-size: 1.0625rem;
-  line-height: 1.72;
+  background: var(--cream);
+  color: var(--body);
+  font-family: $text;
+  font-size: 19px;
+  line-height: 1.65;
   -webkit-text-size-adjust: 100%;
 }
 
 a {
-  color: var(--flow);
-  text-underline-offset: 0.18em;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-color: var(--ink);
 }
 
 a:focus-visible,
+button:focus-visible,
 input:focus-visible {
-  outline: 3px solid var(--flow);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -77,50 +82,76 @@ input:focus-visible {
 .wrap { width: unquote("min(100% - 2.5rem, #{$content-width})"); margin-inline: auto; }
 .wide { width: unquote("min(100% - 2.5rem, #{$wide-width})"); margin-inline: auto; }
 
-/* Header bar, shared with report pages */
+/* ---------- Header bar ---------- */
 .site-bar {
-  border-bottom: 1px solid var(--rule);
-  padding: 0.9rem 0;
-  font-family: $font-sans;
-  font-size: 0.9rem;
+  background: var(--paper);
+  border-bottom: var(--border-chunky) solid var(--ink);
+  padding: 0.85rem 0;
+  font-family: $display;
 }
 
 .site-bar .wide {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.4rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
 }
 
 .site-bar .site-title {
   color: var(--ink);
-  font-weight: 700;
+  font-size: 1.25rem;
+  font-weight: 800;
   text-decoration: none;
+  line-height: 1.2;
 }
 
 .site-bar .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem 1.1rem;
+  gap: 0.5rem 0.6rem;
 }
 
 .site-bar .site-nav a {
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.site-bar .site-nav a:hover,
-.site-bar .site-nav a.active {
   color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+  border: var(--border-chunky) solid transparent;
+  border-radius: 999px;
+  padding: 0.1rem 0.8rem 0;
+}
+
+.site-bar .site-nav a:hover {
+  border-color: var(--ink);
 }
 
 .site-bar .site-nav a.active {
-  font-weight: 700;
+  background: var(--sun);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-sticker);
 }
 
-/* Main content */
+/* ---------- Page ---------- */
 .site-main {
+  position: relative;
   padding: clamp(2.5rem, 7vw, 4.5rem) 0 1rem;
+}
+
+.page-confetti {
+  position: absolute;
+  top: 1.5rem;
+  right: unquote("max(1.25rem, calc((100% - #{$wide-width}) / 2))");
+}
+
+@media (max-width: 760px) {
+  .page-confetti { display: none; }
+}
+
+.page-sticker {
+  margin-bottom: 1.4rem;
+  background: var(--sun);
 }
 
 .content > :first-child {
@@ -129,32 +160,33 @@ input:focus-visible {
 
 .content h1,
 .content h2,
-.content h3 {
-  font-family: $font-sans;
+.content h3,
+.content h4 {
+  font-family: $display;
+  color: var(--ink);
   text-wrap: balance;
 }
 
 .content h1 {
-  font-size: clamp(2.1rem, 5.4vw, 3.5rem);
-  line-height: 1.07;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   margin: 0 0 1.5rem;
-  max-width: 22ch;
 }
 
 .content h2 {
-  font-size: clamp(1.4rem, 3vw, 1.85rem);
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  margin: 3.5rem 0 1.2rem;
+  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+  line-height: 1.1;
+  font-weight: 800;
+  margin: 3.5rem 0 1rem;
 }
 
 .content h3 {
-  font-size: 1.05rem;
+  font-size: 1.3rem;
+  line-height: 1.2;
   font-weight: 700;
-  margin: 2rem 0 0.6rem;
+  margin: 2rem 0 0.5rem;
 }
 
 .content p {
@@ -164,11 +196,15 @@ input:focus-visible {
 .content ul,
 .content ol {
   margin: 0 0 1rem;
-  padding-left: 1.2rem;
+  padding-left: 1.3rem;
 }
 
 .content li {
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.content li::marker {
+  color: var(--ink);
 }
 
 .content li > p {
@@ -176,15 +212,18 @@ input:focus-visible {
 }
 
 .content strong {
-  font-family: $font-sans;
+  color: var(--ink);
+  font-weight: 800;
 }
 
+/* Blockquote as a Lex callout */
 .content blockquote {
-  margin: 1.5rem 0;
-  padding: 1rem 1.4rem;
-  background: var(--flow-tint);
-  border-left: 4px solid var(--flow);
-  border-radius: 0 8px 8px 0;
+  margin: 2rem 0;
+  padding: 1.1rem 1.4rem;
+  background: var(--paper);
+  border: var(--border-chunky) solid var(--ink);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-hard);
 }
 
 .content blockquote > :last-child {
@@ -193,49 +232,71 @@ input:focus-visible {
 
 .content hr {
   border: none;
-  border-top: 1px solid var(--rule);
+  border-top: var(--border-chunky) solid var(--ink);
   margin: 3rem 0;
 }
 
-/* Tables */
+/* Tables as a Lex data table */
 .content table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1.5rem 0;
-  font-size: 0.95rem;
-  line-height: 1.55;
   display: block;
   overflow-x: auto;
+  width: 100%;
+  margin: 2rem 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--paper);
+  border: var(--border-chunky) solid var(--ink);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-hard);
+  font-size: 0.9rem;
+  line-height: 1.45;
 }
 
 .content th,
 .content td {
-  padding: 0.6rem 0.75rem;
+  padding: 0.7rem 0.9rem;
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 2px solid var(--ink);
 }
 
-.content thead th {
-  font-family: $font-sans;
+.content th {
+  font-family: $display;
   font-weight: 700;
-  border-bottom: 2px solid var(--ink);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--sun);
+}
+
+.content tr:last-child td {
+  border-bottom: 0;
+}
+
+.content td:first-child {
+  font-family: $display;
+  font-weight: 700;
+  color: var(--ink);
 }
 
 /* Code */
 .content code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.88em;
-  background: var(--flow-tint);
-  padding: 0.12em 0.4em;
-  border-radius: 4px;
+  font-size: 0.85em;
+  color: var(--ink);
+  background: var(--mint);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-s);
+  padding: 0.05em 0.35em;
 }
 
 .content pre {
   overflow-x: auto;
   padding: 1rem 1.2rem;
-  background: var(--flow-tint);
-  border-radius: 8px;
+  background: var(--paper);
+  border: var(--border-chunky) solid var(--ink);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-chip);
   margin: 1.5rem 0;
   font-size: 0.9rem;
   line-height: 1.55;
@@ -243,35 +304,111 @@ input:focus-visible {
 
 .content pre code {
   background: none;
+  border: 0;
   padding: 0;
 }
 
-/* Images */
 .content img {
   max-width: 100%;
   height: auto;
   vertical-align: middle;
 }
 
-/* Posts */
+/* ---------- Card lists (projects, thoughts) ---------- */
+.card-row {
+  font-size: 1rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.card-row .lm-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-row .lm-card p,
+.card-row .lm-card li {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.card-row .lm-card ul {
+  margin: 0.4rem 0 0.8rem;
+  padding-left: 1.1rem;
+}
+
+.card-row .lm-card-title {
+  font-size: 1.35rem;
+  margin: 0.2rem 0 0.5rem;
+}
+
+.card-row .lm-card-title a {
+  text-decoration: none;
+}
+
+.card-row .lm-card-title a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--ink);
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.2rem;
+}
+
+.card-meta .lm-chip {
+  background: var(--paper);
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+}
+
+.card-links a {
+  font-family: $display;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-decoration: none;
+  background: var(--paper);
+  border: var(--border-chunky) solid var(--ink);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sticker);
+  padding: 0.1rem 0.8rem 0;
+}
+
+.card-links a:hover {
+  transform: translateY(-2px);
+}
+
+/* Links in cards on an accent fill need an ink underline: coral would clash */
+.card-row .lm-card a {
+  text-decoration-color: var(--ink);
+}
+
+/* ---------- Posts ---------- */
 .post-header {
   margin-bottom: 2rem;
 }
 
 .post-header h1 {
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.9rem;
 }
 
-.post-meta,
-.post-list-date,
-.post-back {
-  font-family: $font-sans;
-  font-size: 0.92rem;
-  color: var(--muted);
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 1rem;
 }
 
-.post-meta {
-  margin: 0;
+.post-tags .lm-chip {
+  background: var(--paper);
 }
 
 .content .post-image {
@@ -279,35 +416,68 @@ input:focus-visible {
   margin: 0 auto 3rem;
   max-width: 360px;
   width: 100%;
-  border-radius: 8px;
+  border: var(--border-chunky) solid var(--ink);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-hard);
+  transform: rotate(1deg);
 }
 
 .post-back {
   margin-top: 3rem;
 }
 
-/* Footer */
+.chip-link {
+  display: inline-block;
+  font-family: $display;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-decoration: none;
+  background: var(--paper);
+  border: var(--border-chunky) solid var(--ink);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sticker);
+  padding: 0.15rem 0.9rem 0;
+}
+
+.chip-link:hover {
+  background: var(--sun);
+}
+
+/* ---------- Footer: an ink band, the closing section ---------- */
 .site-footer {
-  margin: 5rem 0 0;
-  padding: 2rem 0 4rem;
-  border-top: 1px solid var(--rule);
-  font-family: $font-sans;
-  font-size: 0.92rem;
-  color: var(--muted);
+  margin-top: 5rem;
+  padding: 2.5rem 0 3rem;
+  background: var(--ink);
+  color: var(--on-dark);
+  font-size: 0.95rem;
+}
+
+.site-footer .footer-name {
+  font-family: $display;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--cream);
+  margin: 0 0 0.2rem;
 }
 
 .site-footer p {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.8rem;
 }
 
 .site-footer a {
-  color: var(--muted);
+  color: var(--cream);
+  text-decoration-color: var(--coral);
 }
 
-.site-footer a:hover {
-  color: var(--ink);
+.site-footer a:focus-visible {
+  outline-color: var(--cream);
+}
+
+@media (max-width: 620px) {
+  .lm-tl, .lm-tr { transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .card-links a:hover { transform: none; }
 }

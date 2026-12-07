@@ -13,7 +13,7 @@ I'm a seasoned technology leader with over two decades of global experience driv
 
 ## Connect With Me
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/krishnapothula/)
+[LinkedIn →](https://www.linkedin.com/in/krishnapothula/){: .chip-link}
 
 ## Skills & Expertise
 
@@ -87,11 +87,9 @@ I like to explore thoughts and analogies on various different aspects. Sharing t
 
 Recent thoughts:
 
-{% for post in site.posts limit:3 %}
-- [{{ post.title }}]({{ post.url | relative_url }}){% assign summary = post.summary | default: post.description %}{% if summary %} — {{ summary }}{% endif %}
-{% endfor %}
+{% include thought-cards.html limit=3 %}
 
-[All thoughts →]({{ '/thoughts/' | relative_url }})
+[All thoughts →]({{ '/thoughts/' | relative_url }}){: .chip-link}
 
 ---
 

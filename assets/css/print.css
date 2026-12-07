@@ -1,12 +1,15 @@
 @media print {
   .site-bar,
-  .site-footer {
+  .site-footer,
+  .page-confetti {
     display: none;
   }
   body {
     font-size: 12pt;
+    background: #fff;
   }
-  a {
-    color: #000;
+  .lm-tl,
+  .lm-tr {
+    transform: none;
   }
 }

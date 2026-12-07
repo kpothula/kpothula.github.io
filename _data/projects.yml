@@ -1,0 +1,120 @@
+# Projects shown on /projects/ as Lex Memphis cards, in this order.
+# id: the anchor (/projects/#id). description and fact text are Markdown.
+- id: latticework-mental-models-for-architects
+  name: "Latticework: Mental Models for Architects"
+  description: A searchable field guide of more than 120 mental models for Solution, Domain and Enterprise Architects, drawing on thinkers such as Martin Fowler, Gregor Hohpe, Eric Evans and Michael Nygard. Each model is rewritten for the decisions architects actually face. Currently in progress, built with help from Claude.
+  facts:
+    - label: Technologies
+      text: Next.js, React, TypeScript, MDX
+    - label: Features
+      text: Each model has a one-line summary for executives and one for engineers, a diagram, an example, questions to ask and how it can mislead you. Readers can start from a symptom (“Every decision gets reopened”) or a playbook, or explore a map of how the models connect. Includes workshop formats for architecture teams.
+  links:
+    - label: Visit the site
+      url: https://mentalmodels.pothula.me/
+
+- id: lex
+  name: "Lex: a personal AI agent and knowledge brain"
+  description: A personal AI agent built on the open-source gbrain. It takes in notes, meetings, articles and documents, organizes them into layers such as people, projects, concepts and meetings, and uses that knowledge to help with research, writing and planning. The aim is to stop re-explaining context, so that week over week it answers more questions correctly on the first try.
+  facts:
+    - label: Technologies
+      text: gbrain, Claude Code, Model Context Protocol (MCP), Markdown, Git
+    - label: Features
+      text: 67 skills for ingesting sources, linking pages, briefings and research; memory written down in the same turn it is learned; a private, secret-scanned Git backup
+
+- id: archiweb
+  name: ArchiWeb
+  description: A collaborative, browser-based ArchiMate® 3.2 modelling tool, modelled on [Archi](https://www.archimatetool.com/). It keeps Archi’s metamodel, notation, rules and file formats, and adds real-time multi-user editing.
+  facts:
+    - label: Technologies
+      text: TypeScript, Yjs (CRDTs), SQLite, Git, Model Context Protocol (MCP)
+    - label: Features
+      text: Live collaboration with presence and per-user undo, Git sync compatible with Archi’s coArchi2, views catalog, model health dashboard, `.archimate` and Open Group Exchange import/export
+    - label: AI
+      text: An MCP server lets assistants such as Claude explore and edit models live, including impact analysis and health checks
+
+- id: cadence
+  name: Cadence
+  description: A cycling route planner that runs entirely in the browser. Click the map to plan a ride, or let it generate a loop.
+  facts:
+    - label: Technologies
+      text: JavaScript (no build step), OpenStreetMap, BRouter, Open-Meteo
+    - label: Features
+      text: Loop generator with difficulty levels, climb detection, elevation profile, surface and road-type breakdown, wind and weather matched to departure time, GPX import/export
+  links:
+    - label: Try it live
+      url: https://pothula.me/cadence/
+    - label: Source on GitHub
+      url: https://github.com/kpothula/cadence
+
+- id: lane
+  name: Lane
+  description: A Chrome extension that redirects a page, swaps a domain while keeping the path, or blocks a site. You write the rules, and they run on your device.
+  facts:
+    - label: Technologies
+      text: JavaScript, HTML, CSS, Chrome Manifest V3
+    - label: Features
+      text: Exact, wildcard and regex rules, a pause switch, counts of blocked visits; rules and counts stay on the device and are never sent anywhere
+
+- id: nl-telugu-community-website
+  name: NL Telugu Community Website
+  description: A website for the NL Telugu Community, built with v0 and deployed on Vercel.
+  facts:
+    - label: Technologies
+      text: Next.js, React, TypeScript, Supabase, Tailwind CSS
+    - label: Approach
+      text: "Spec-driven development with GitHub Spec Kit: each feature is described and specified before any code is written"
+
+- id: kiesraad-2026
+  name: Kiesraad 2026 🗳️
+  description: A web application for browsing Dutch municipal election candidate lists for the 18 March 2026 elections, sourced from official [Kiesraad](https://www.kiesraad.nl/) data. Built with [Lovable](https://lovable.dev/).
+  facts:
+    - label: Technologies
+      text: React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Recharts
+    - label: Features
+      text: Search candidates across all municipalities and parties, browse by municipality or party, statistics on candidate demographics and party distribution, Dutch and English, dark mode
+  links:
+    - label: Visit the site
+      url: https://kiesraad2026.pothula.me/
+
+- id: browser-based-policy-qa-agent
+  name: Browser-based Policy Q&A Agent
+  description: A lightweight Q&A system for internal policy documents, running locally with open-source LLMs and ChromaDB.
+  facts:
+    - label: Technologies
+      text: ChromaDB, Python, Mini LLM, Ubuntu Server Pro
+    - label: Features
+      text: Fast querying, private deployment, CI/CD integration
+
+- id: architecture-as-code-cicd-toolkit
+  name: Architecture-as-Code CI/CD Toolkit
+  description: Toolkit to turn architecture practices into programmable, repeatable pipelines.
+  facts:
+    - label: Tools
+      text: Wardley Maps, Markdown, GitHub Actions
+    - label: Goal
+      text: Improve architecture traceability and continuous validation
+
+- id: local-llm-playground
+  name: Local LLM Playground
+  description: Experimenting with different open-source LLMs and comparing performance on local machines.
+  facts:
+    - label: Focus
+      text: Fine-tuning, latency testing, local inferencing
+
+- id: interactive-wardley-mapping-interface
+  name: Interactive Wardley Mapping Interface
+  description: A visual editor to create and annotate Wardley Maps with drag-and-drop capabilities.
+  facts:
+    - label: Tools
+      text: React, D3.js, Mermaid.js
+    - label: Goal
+      text: Collaborative decision-making and strategic clarity
+
+- id: ai-augmented-architecture-assistant
+  name: AI-augmented Architecture Assistant
+  description: A prototype assistant that helps generate architecture diagrams and suggestions based on input requirements.
+  facts:
+    - label: Technologies
+      text: OpenAI API, Natural Language Processing
+    - label: Goal
+      text: Bridge the gap between architectural intent and documentation
